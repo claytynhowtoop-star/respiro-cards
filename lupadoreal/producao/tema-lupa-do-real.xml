@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='data:view.isHomepage'>
+<title><data:blog.title.escaped/> | Seu dinheiro, sem letra miúda</title>
+<b:else/>
+<title><data:view.title.escaped/> | <data:blog.title.escaped/></title>
+</b:if>
+<meta content='#0F3D3E' name='theme-color'/>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin version='1.0.0'><![CDATA[
+/*
+  Tema: Lupa do Real
+  Cores: petróleo #0F3D3E, dourado #E3A72F, creme #F7F4EC
+*/
+:root{--pet:#0F3D3E;--pet2:#1B5556;--gold:#E3A72F;--gold2:#C98D1C;--cream:#F7F4EC;--ink:#1E2422;--muted:#5B6B67;--line:#E4DED0;--card:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--pet2);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--gold2)}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+
+/* Topo */
+.topbar{background:var(--pet);color:var(--cream);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.brand img{width:40px;height:40px;display:block}
+.brand-name{font-family:Poppins,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.3px;line-height:1;color:var(--cream)}
+.brand-name b{color:var(--gold);font-weight:700}
+.brand-title{margin:0;font-size:inherit;font-weight:inherit}
+.menu-toggle{display:none;background:none;border:1px solid rgba(247,244,236,.35);color:var(--cream);border-radius:8px;padding:7px 11px;font:600 14px Inter,sans-serif;cursor:pointer}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{display:block;color:var(--cream);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
+.nav a:hover,.nav .on a{background:rgba(227,167,47,.16);color:var(--gold)}
+.widget-hidden{display:none}
+
+/* Faixa de destaque da home */
+.hero{background:linear-gradient(135deg,var(--pet) 0%,var(--pet2) 100%);color:var(--cream);padding:44px 0 52px;border-bottom:4px solid var(--gold)}
+.hero h2{font-family:Poppins,sans-serif;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 12px;max-width:720px}
+.hero h2 span{color:var(--gold)}
+.hero p{margin:0;max-width:640px;color:#D6E2DF;font-size:18px}
+.hero .seal{display:inline-flex;gap:8px;align-items:center;margin-top:20px;background:rgba(247,244,236,.08);border:1px solid rgba(247,244,236,.18);border-radius:999px;padding:6px 14px;font-size:14px;color:#E9F0EE}
+.hero .seal i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+
+/* Grade principal */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding:36px 20px 56px}
+.section{margin:0}
+.widget{margin:0 0 28px}
+.widget h3.title,.box-title{font-family:Poppins,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--pet);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+
+/* Cards da lista */
+.posts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,61,62,.10)}
+.card-img{display:block;aspect-ratio:16/9;background:var(--pet);overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chip{display:inline-block;align-self:flex-start;background:#FBF1DC;color:#8A5E0B;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;padding:3px 10px;border-radius:999px;text-decoration:none}
+.chip:hover{background:var(--gold);color:var(--pet)}
+.card h2{font-family:Poppins,sans-serif;font-size:19px;line-height:1.3;margin:2px 0 0}
+.card h2 a{color:var(--ink);text-decoration:none}
+.card h2 a:hover{color:var(--pet2)}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.card .more{margin-top:auto;padding-top:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--pet2)}
+.card:first-child{grid-column:1/-1}
+.card:first-child .card-img{aspect-ratio:21/9}
+.card:first-child h2{font-size:24px}
+.pager{display:flex;justify-content:space-between;margin-top:28px;gap:12px}
+.pager a{background:var(--pet);color:var(--cream);text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600;font-size:15px}
+.pager a:hover{background:var(--gold);color:var(--pet)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.archive-title{font-family:Poppins,sans-serif;color:var(--pet);font-size:26px;margin:0 0 20px}
+
+/* Artigo */
+.article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 38px 40px}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--muted)}
+.article h1{font-family:Poppins,sans-serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;color:var(--pet);margin:6px 0 12px;letter-spacing:-.4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.meta b{color:var(--ink);font-weight:600}
+.post-body{font-size:17.5px}
+.post-body h2{font-family:Poppins,sans-serif;color:var(--pet);font-size:25px;line-height:1.3;margin:38px 0 12px;scroll-margin-top:84px}
+.post-body h3{font-family:Poppins,sans-serif;color:var(--pet2);font-size:20px;line-height:1.35;margin:28px 0 8px}
+.post-body p{margin:0 0 16px}
+.post-body ul,.post-body ol{padding-left:22px;margin:0 0 18px}
+.post-body li{margin:0 0 6px}
+.post-body strong{color:var(--ink)}
+.post-body .separator{margin:0 0 26px}
+.post-body .separator img{border-radius:12px}
+.post-body table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;display:block;overflow-x:auto}
+.post-body table th{background:var(--pet);color:var(--cream);font-weight:600;text-align:left;padding:10px 12px!important;border:0!important}
+.post-body table td{padding:9px 12px!important;border:0!important;border-bottom:1px solid var(--line)!important}
+.post-body table tr:nth-child(even) td{background:#FAF8F2}
+.post-body h2#fontes+ul{font-size:14.5px;color:var(--muted)}
+.post-body em{color:var(--muted)}
+.post-body ul:first-of-type{background:#F4F7F6;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px 14px 36px}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.share a{text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;font-size:14px}
+.share .wa{background:#1FA855;color:#fff}
+.share .tg{background:#2A9BD8;color:#fff}
+.share .cp{background:var(--cream);color:var(--pet);border:1px solid var(--line)}
+.author-box{display:flex;gap:14px;align-items:flex-start;margin-top:26px;background:var(--cream);border-radius:12px;padding:16px 18px;font-size:15px}
+.author-box img{width:44px;height:44px;flex:0 0 44px}
+.author-box p{margin:0;color:var(--muted)}
+.author-box b{color:var(--ink)}
+.page-only .meta,.page-only .share,.page-only .author-box{display:none}
+
+/* Lateral */
+.sidebar .widget,.side-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.side-about{background:var(--pet)!important;color:#DDE7E5;border:0!important}
+.side-about .box-title{color:var(--cream);border-color:var(--gold)}
+.side-about p{margin:0 0 10px;font-size:15px;line-height:1.55}
+.side-about a{color:var(--gold);font-weight:600}
+.cat-list{list-style:none;margin:0;padding:0}
+.cat-list li{border-bottom:1px solid var(--line)}
+.cat-list li:last-child{border:0}
+.cat-list a{display:flex;justify-content:space-between;padding:9px 2px;text-decoration:none;color:var(--ink);font-size:15px}
+.cat-list a:hover{color:var(--pet2)}
+.cat-list span{color:var(--muted);font-size:13px;background:var(--cream);border-radius:999px;padding:1px 8px}
+.sticky-side{position:sticky;top:90px}
+
+/* Rodapé */
+.footer{background:#0B2E2F;color:#B9CBC7;padding:36px 0 26px;font-size:14px}
+.footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.footer a{color:#E9F0EE;text-decoration:none}
+.footer a:hover{color:var(--gold)}
+.footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;align-content:flex-start}
+.footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;font-size:13px;color:#8FA6A1}
+.footer .brand-name{font-size:20px}
+.footer p{margin:10px 0 0;max-width:460px}
+
+/* Responsivo */
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr;padding:24px 16px 40px;gap:24px}
+ .sticky-side{position:static}
+ .article{padding:22px 18px 28px;border-radius:12px}
+ .posts-grid{grid-template-columns:1fr}
+ .card:first-child .card-img{aspect-ratio:16/9}
+ .card:first-child h2{font-size:21px}
+ .menu-toggle{display:block}
+ .nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--pet);padding:8px 16px 16px;border-top:1px solid rgba(255,255,255,.08)}
+ .nav.open{display:block}
+ .nav ul{flex-direction:column}
+ .hero{padding:30px 0 36px}
+ .hero p{font-size:16px}
+ .footer .wrap{grid-template-columns:1fr}
+ .footer .links{justify-content:flex-start}
+ body{font-size:16.5px}
+ .post-body{font-size:17px}
+}
+]]></b:skin>
+</head>
+<body>
+<a class='skip' href='#conteudo'>Pular para o conteúdo</a>
+
+<header class='topbar'>
+  <div class='wrap'>
+    <b:section class='header-sec' id='header' maxwidgets='1' showaddelement='false'>
+      <b:widget id='Header1' locked='true' title='Lupa do Real (Cabeçalho)' type='Header' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='displayUrl'/>
+          <b:widget-setting name='displayHeight'>0</b:widget-setting>
+          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+          <b:widget-setting name='useImage'>false</b:widget-setting>
+          <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+          <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+          <b:widget-setting name='displayWidth'>0</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <a class='brand' expr:href='data:blog.homepageUrl' title='Lupa do Real: página inicial'>
+            <img alt='' height='40' src='https://raw.githubusercontent.com/claytynhowtoop-star/respiro-cards/main/lupadoreal/marca/icone.png' width='40'/>
+            <b:if cond='data:view.isHomepage'>
+              <h1 class='brand-title'><span class='brand-name'>Lupa do <b>Real</b></span></h1>
+            <b:else/>
+              <span class='brand-name'>Lupa do <b>Real</b></span>
+            </b:if>
+          </a>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <button aria-controls='menu' aria-expanded='false' class='menu-toggle' id='menuBtn' type='button'>Menu</button>
+    <b:section class='nav' id='menu' maxwidgets='1' showaddelement='false'>
+      <b:widget id='PageList1' locked='false' title='Páginas' type='PageList' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='pagesList'/>
+          <b:widget-setting name='homeTitle'>Início</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <nav aria-label='Menu principal'>
+            <ul>
+              <li expr:class='data:view.isHomepage ? &quot;on&quot; : &quot;&quot;'><a expr:href='data:blog.homepageUrl'>Início</a></li>
+              <b:loop values='data:links' var='link'>
+                <b:if cond='data:link.title != &quot;Início&quot; and data:link.title != &quot;Página inicial&quot; and data:link.title != &quot;Home&quot;'>
+                  <li expr:class='data:link.isCurrentPage ? &quot;on&quot; : &quot;&quot;'><a expr:href='data:link.href'><data:link.title/></a></li>
+                </b:if>
+              </b:loop>
+            </ul>
+          </nav>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </div>
+</header>
+
+<b:if cond='data:view.isHomepage'>
+<section class='hero'>
+  <div class='wrap'>
+    <h2>Seu dinheiro, <span>sem letra miúda</span>.</h2>
+    <p>FGTS, INSS, 13º, cartão, score, empréstimos, Pix e Imposto de Renda explicados de um jeito simples, com o passo a passo e as contas prontas.</p>
+    <div class='seal'><i/> Tudo conferido em fontes oficiais: gov.br, INSS, Caixa, Receita e Banco Central</div>
+  </div>
+</section>
+</b:if>
+
+<div class='wrap layout' id='conteudo'>
+  <main>
+    <b:section class='section' id='main' showaddelement='false'>
+      <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+          <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+          <b:widget-setting name='authorLabel'>Por</b:widget-setting>
+          <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+          <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showLocation'>false</b:widget-setting>
+          <b:widget-setting name='timestampLabel'/>
+          <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+          <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isSingleItem'>
+            <b:loop values='data:posts' var='post'>
+              <article expr:class='data:view.isPage ? &quot;article page-only&quot; : &quot;article&quot;'>
+                <b:if cond='data:view.isPost'>
+                  <div class='crumbs'><a expr:href='data:blog.homepageUrl'>Início</a>
+                    <b:loop index='i' values='data:post.labels' var='label'><b:if cond='data:i == 0'> › <a expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
+                  </div>
+                </b:if>
+                <h1><data:post.title/></h1>
+                <div class='meta'>
+                  <span>Por <b><data:post.author.name/></b></span>
+                  <span>Publicado em <data:post.date/></span>
+                  <span>Fontes oficiais no fim do texto</span>
+                </div>
+                <div class='post-body'><data:post.body/></div>
+                <div class='share'>
+                  <span>Compartilhe:</span>
+                  <a class='wa' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.title.escaped + &quot; &quot; + data:post.url' rel='nofollow noopener' target='_blank'>WhatsApp</a>
+                  <a class='tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url' rel='nofollow noopener' target='_blank'>Telegram</a>
+                  <a class='cp' expr:data-url='data:post.url' href='#' id='copyLink'>Copiar link</a>
+                </div>
+                <div class='author-box'>
+                  <img alt='' height='44' src='https://raw.githubusercontent.com/claytynhowtoop-star/respiro-cards/main/lupadoreal/marca/icone.png' width='44'/>
+                  <p><b>Lupa do Real</b> · Escrito por <data:post.author.name/>. Explicamos regras de dinheiro em linguagem simples e conferimos cada número em fonte oficial. Achou um erro? <a href='/p/contato.html'>Fale com a gente</a>.</p>
+                </div>
+              </article>
+            </b:loop>
+          <b:else/>
+            <b:if cond='data:view.isLabelSearch'>
+              <h1 class='archive-title'><data:view.search.label/></h1>
+            </b:if>
+            <b:if cond='data:view.isSearch and !data:view.isLabelSearch'>
+              <h1 class='archive-title'>Resultados da busca</h1>
+            </b:if>
+            <b:if cond='data:posts.empty'>
+              <div class='empty'>Nenhum artigo por aqui ainda. Volte em breve!</div>
+            <b:else/>
+              <div class='posts-grid'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='card'>
+                    <b:if cond='data:post.featuredImage'>
+                      <a class='card-img' expr:href='data:post.url' tabindex='-1'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/></a>
+                    </b:if>
+                    <div class='card-body'>
+                      <b:loop index='i' values='data:post.labels' var='label'><b:if cond='data:i == 0'><a class='chip' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
+                      <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                      <p><b:eval expr='snippet(data:post.body, {length: 170, links: false, linebreaks: false})'/></p>
+                      <a class='more' expr:href='data:post.url'>Ler artigo completo →</a>
+                    </div>
+                  </article>
+                </b:loop>
+              </div>
+            </b:if>
+            <div class='pager'>
+              <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← Mais recentes</a><b:else/><span/></b:if>
+              <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Mais antigos →</a></b:if>
+            </div>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <aside class='sidebar'>
+    <div class='sticky-side'>
+      <div class='side-box side-about widget'>
+        <h3 class='box-title'>Sobre a Lupa</h3>
+        <p>Guias práticos sobre os direitos e as contas do dia a dia: o que muda, quanto você recebe e o que fazer.</p>
+        <p>Cada artigo traz as fontes oficiais no final. <a href='/p/sobre.html'>Saiba como trabalhamos →</a></p>
+      </div>
+      <b:section class='section' id='sidebar' showaddelement='true'>
+        <b:widget id='Label1' locked='false' title='Categorias' type='Label' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+            <b:widget-setting name='display'>LIST</b:widget-setting>
+            <b:widget-setting name='selectedLabelsList'/>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
+            <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <h3 class='title'><data:title/></h3>
+            <ul class='cat-list'>
+              <b:loop values='data:labels' var='label'>
+                <li><a expr:href='data:label.url'><data:label.name/> <span><data:label.count/></span></a></li>
+              </b:loop>
+            </ul>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+  </aside>
+</div>
+
+<footer class='footer'>
+  <div class='wrap'>
+    <div>
+      <span class='brand-name'>Lupa do <b style='color:#E3A72F'>Real</b></span>
+      <p>Conteúdo informativo sobre finanças pessoais. Não somos banco nem órgão do governo e nunca pedimos senhas ou dados bancários.</p>
+    </div>
+    <nav class='links' aria-label='Institucional'>
+      <a href='/p/sobre.html'>Sobre</a>
+      <a href='/p/contato.html'>Contato</a>
+      <a href='/p/politica-de-privacidade.html'>Política de Privacidade</a>
+      <a href='/p/termos-de-uso.html'>Termos de Uso</a>
+    </nav>
+    <div class='legal'>
+      © <span id='ano'>2026</span> Lupa do Real · lupadoreal.blogspot.com
+      <b:section class='widget-hidden' id='footer' maxwidgets='1' showaddelement='false'>
+        <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='copyright'/>
+          </b:widget-settings>
+          <b:includable id='main'><span/></b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+  </div>
+</footer>
+
+<script>
+//<![CDATA[
+(function(){
+  var b=document.getElementById('menuBtn'),m=document.getElementById('menu');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}
+  var c=document.getElementById('copyLink');
+  if(c){c.addEventListener('click',function(e){e.preventDefault();var u=c.getAttribute('data-url');if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){c.textContent='Link copiado!';});}});}
+  var a=document.getElementById('ano');if(a){a.textContent=new Date().getFullYear();}
+})();
+//]]>
+</script>
+</body>
+</html>
