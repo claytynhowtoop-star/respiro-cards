@@ -292,7 +292,7 @@ img{max-width:100%;height:auto}
                     <div class='card-body'>
                       <b:loop index='i' values='data:post.labels' var='label'><b:if cond='data:i == 0'><a class='chip' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
                       <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
-                      <p><b:eval expr='snippet(data:post.body, {length: 170, links: false, linebreaks: false})'/></p>
+                      <p><data:post.snippets.short/></p>
                       <a class='more' expr:href='data:post.url'>Ler artigo completo →</a>
                     </div>
                   </article>
