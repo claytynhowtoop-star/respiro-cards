@@ -2,6 +2,10 @@
 
 Blog: lupadoreal.blogspot.com (Blogger, id 859424218758288328). Script: `python3 rotina.py` (sem argumento mostra a ajuda).
 
+## Quantidade
+
+**2 artigos por dia, às 8h e às 17h, até o AdSense aprovar o blog** (decisão do usuário em 22/12/2026). Este número vale acima de qualquer outro texto, inclusive a skill. Quando ele avisar que o AdSense aprovou, pergunte quantos por dia quer a partir daí.
+
 ## Modelos
 
 | Função | Modelo | Como roda |
@@ -27,17 +31,17 @@ Use os apelidos (`opus`, `sonnet`, `haiku`), que acompanham a versão mais nova.
 7. `rotina.py checar NN...` tem de dar OK em todos. `previa.py` gera as prévias.
 
 ## 2. Aprovar
-Uma mensagem só: títulos, palavra-chave, uma linha de cada, horários 8h, 11h, 14h, 17h, 20h, e as prévias. Fechar com "Responda OK para agendar os 5, ou diga qual mudar." Nada é publicado sem o OK do dia.
+Uma mensagem só: títulos, palavra-chave, uma linha de cada, horários 8h e 17h, e as prévias. Fechar com "Responda OK para agendar os 2, ou diga qual mudar." Nada é publicado sem o OK do dia.
 
 ## 3. Publicar (conversa principal, navegador na nuvem)
 1. `rotina.py partes NN...` mostra número de partes, linha final e metadados.
 2. Janela 1040x992. Lista de posts, snapshot com find "Nova postagem", clique, snapshot com find "textbox" (filter interactive).
 3. Cole uma parte por chamada de browser_type, nunca em browser_batch. A última linha do editor tem de bater com a do script.
 4. Título, Marcador (Enter), Link permanente personalizado, Descrição da pesquisa: em lotes de browser_batch.
-5. Publicada em: Definir data e hora, Enter, Tab. O campo usa UTC (BRT + 3h): 11:00, 14:00, 17:00, 20:00, 23:00. Nunca digite hora que já passou. Os horários perdidos saem com 1h de intervalo.
+5. Publicada em: Definir data e hora, Enter, Tab. O campo usa UTC (BRT + 3h): 8h = 11:00 e 17h = 20:00. Nunca digite hora que já passou. Os horários perdidos saem com 1h de intervalo.
 6. Confira data e hora na caixa "Publicar postagem?" antes de Confirmar.
 7. Tela de login: parar e avisar (Assumir controle). Nunca pedir nem digitar senha.
-8. No fim: 5 Programadas, 0 rascunhos, 0 duplicados.
+8. No fim: 2 Programadas do dia, 0 rascunhos, 0 duplicados.
 
 ## 4. Fechar
 `rotina.py registrar AAAA-MM-DD NN:ordem ...`, commit, push, tabela ao usuário. Conferir o primeiro post no ar (capa e Fontes) depois das 8h.
