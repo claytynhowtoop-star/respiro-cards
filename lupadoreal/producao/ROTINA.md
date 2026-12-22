@@ -1,0 +1,45 @@
+# Rotina diária do Lupa do Real
+
+Blog: lupadoreal.blogspot.com (Blogger, id 859424218758288328). Script: `python3 rotina.py` (sem argumento mostra a ajuda).
+
+## Modelos
+
+| Função | Modelo | Como roda |
+|---|---|---|
+| Editor-chefe, SEO e publicação | Opus 5.6 (modelo da conversa) | conversa principal |
+| Redator | `opus` (Opus 5.6) | 1 agente por artigo |
+| Verificador de fatos | `sonnet` (Sonnet 5.6) | 1 agente por artigo, nunca quem escreveu |
+| Verificador de desempate | `opus` | só se o veredito for PENDENTE ou houver divergência |
+| Testador de links | `haiku` (Haiku 5.5) | 1 agente para o lote do dia |
+| Pesquisador de pautas | `sonnet` | só com menos de 10 pautas livres |
+| Analista de crescimento | `sonnet` | 1 vez por mês |
+| Capa, limites, âncoras, partes, registro | nenhum | `capa.py` e `rotina.py` |
+
+Use os apelidos (`opus`, `sonnet`, `haiku`), que acompanham a versão mais nova. Fable não é usado.
+
+## 1. Produzir
+1. `git pull`. Artigos em `fila/` entram primeiro.
+2. `rotina.py pautas`: escolha as próximas pela ordem. Pule sazonais vencidas ou cuja data de publicar ainda não chegou, e as que dependem de dado oficial não divulgado (ex.: calendário do INSS). Em aviso PARECIDO, só siga se o artigo responder outra busca; senão, pule. Varie as categorias do dia.
+3. `rotina.py preparar NN:ordem:slug ...` gera `/home/claude/blog/redator-NN.txt` e `verificador-NN.txt`. O agente recebe só o caminho do arquivo.
+4. Redatores em paralelo. Cada artigo pronto vai logo ao seu Verificador.
+5. Capa: `capa.py` com o meta.json, saída em `lupadoreal/capas/`; olhe a imagem. Commit e push.
+6. Depois dos verificadores: 1 testador de links (`roteiros/links.txt`, trocando {NNS}). Corrija o que estiver quebrado.
+7. `rotina.py checar NN...` tem de dar OK em todos. `previa.py` gera as prévias.
+
+## 2. Aprovar
+Uma mensagem só: títulos, palavra-chave, uma linha de cada, horários 8h, 11h, 14h, 17h, 20h, e as prévias. Fechar com "Responda OK para agendar os 5, ou diga qual mudar." Nada é publicado sem o OK do dia.
+
+## 3. Publicar (conversa principal, navegador na nuvem)
+1. `rotina.py partes NN...` mostra número de partes, linha final e metadados.
+2. Janela 1040x992. Lista de posts, snapshot com find "Nova postagem", clique, snapshot com find "textbox" (filter interactive).
+3. Cole uma parte por chamada de browser_type, nunca em browser_batch. A última linha do editor tem de bater com a do script.
+4. Título, Marcador (Enter), Link permanente personalizado, Descrição da pesquisa: em lotes de browser_batch.
+5. Publicada em: Definir data e hora, Enter, Tab. O campo usa UTC (BRT + 3h): 11:00, 14:00, 17:00, 20:00, 23:00. Nunca digite hora que já passou. Os horários perdidos saem com 1h de intervalo.
+6. Confira data e hora na caixa "Publicar postagem?" antes de Confirmar.
+7. Tela de login: parar e avisar (Assumir controle). Nunca pedir nem digitar senha.
+8. No fim: 5 Programadas, 0 rascunhos, 0 duplicados.
+
+## 4. Fechar
+`rotina.py registrar AAAA-MM-DD NN:ordem ...`, commit, push, tabela ao usuário. Conferir o primeiro post no ar (capa e Fontes) depois das 8h.
+
+Agente cortado por limite de uso: retomar com SendMessage, sem recomeçar.
