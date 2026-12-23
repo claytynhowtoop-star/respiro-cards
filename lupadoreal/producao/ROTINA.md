@@ -47,3 +47,10 @@ Uma mensagem só: títulos, palavra-chave, uma linha de cada, horários 8h e 17h
 `rotina.py registrar AAAA-MM-DD NN:ordem ...`, commit, push, tabela ao usuário. Conferir o primeiro post no ar (capa e Fontes) depois das 8h.
 
 Agente cortado por limite de uso: retomar com SendMessage, sem recomeçar.
+
+## Indexação e permissões (23/12/2026)
+
+- Search Console: usar a propriedade `sc-domain:lupadoreal.blogspot.com`. Sitemap enviado em 23/12 e processado (57 páginas); não reenviar.
+- "Solicitar indexação" deu erro 2 vezes pelo navegador na nuvem (página inicial e calendario-inss-2027); a página usa reCAPTCHA. Não insistir nem contornar: se o usuário quiser, ele pede pelo celular.
+- O Google já detectou calendario-inss-2027 pelo sitemap ("Detectada, mas não indexada no momento"). Reconferir em Indexação > Páginas a partir de 26/12, só leitura.
+- Cartões de permissão: só o usuário muda o modo, no seletor da caixa de texto (Automático). Bloqueios repetidos fazem o app voltar a perguntar a cada passo: não repetir ação bloqueada e juntar passos em menos chamadas.
