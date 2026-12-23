@@ -51,6 +51,6 @@ Agente cortado por limite de uso: retomar com SendMessage, sem recomeçar.
 ## Indexação e permissões (23/12/2026)
 
 - Search Console: usar a propriedade `sc-domain:lupadoreal.blogspot.com`. Sitemap enviado em 23/12 e processado (57 páginas); não reenviar.
-- "Solicitar indexação" deu erro 2 vezes pelo navegador na nuvem (página inicial e calendario-inss-2027); a página usa reCAPTCHA. Não insistir nem contornar: se o usuário quiser, ele pede pelo celular.
-- O Google já detectou calendario-inss-2027 pelo sitemap ("Detectada, mas não indexada no momento"). Reconferir em Indexação > Páginas a partir de 26/12, só leitura.
+- "Solicitar indexação" deu erro 3 vezes pelo navegador na nuvem (página inicial e calendario-inss-2027); a página usa reCAPTCHA. Não insistir nem contornar: se o usuário quiser, ele pede pelo celular.
+- Em 23/12 o Google já tinha detectado a página inicial e calendario-inss-2027, sem indexar. O USUÁRIO acompanha a indexação pessoalmente (decisão de 23/12, 08:40): não conferir nem reportar, só se ele pedir.
 - Cartões de permissão: só o usuário muda o modo, no seletor da caixa de texto (Automático). Bloqueios repetidos fazem o app voltar a perguntar a cada passo: não repetir ação bloqueada e juntar passos em menos chamadas.
