@@ -4,7 +4,12 @@ Blog: lupadoreal.blogspot.com (Blogger, id 859424218758288328). Script: `python3
 
 ## Quantidade
 
-**2 artigos por dia, às 8h e às 17h, até o AdSense aprovar o blog** (decisão do usuário em 22/12/2026). Este número vale acima de qualquer outro texto, inclusive a skill. Quando ele avisar que o AdSense aprovou, pergunte quantos por dia quer a partir daí.
+**3 artigos por semana: segunda, quarta e sexta, às 8h** (decisão do usuário em 24/12/2026, depois da recusa do AdSense). Vale acima de qualquer outro texto, inclusive a skill e os trechos abaixo que falam em 2 por dia ou 17h. Próximo artigo: segunda, 28/12/2026. Prefira pauta com algo próprio do blog: conta pronta, tabela feita por nós, calculadora.
+
+## AdSense (recusa de 23/12/2026)
+
+Status "Requer atenção": conteúdo de baixo valor e anúncios em telas sem conteúdo do editor. Não pedir revisão sem o OK do usuário. Plano aprovado em 24/12: menor ritmo, menu completo, calculadoras próprias (pasta `calculadoras/`, 1ª = rescisão), corrigir o link do Desenrola (no ar em `/2026/12/blog-post.html`), página Sobre com dados reais do usuário, buscar leitores. Tudo é mostrado antes de publicar. Junção de artigos: medida em 24/12, sem par realmente repetido (o maior foi rescisão x pedir demissão, 0,44); não juntar.
+Conferir o status em https://www.google.com/adsense/ e Sites. Ao publicar post, conferir sempre o endereço no ar.
 
 ## Modelos
 

@@ -1,0 +1,163 @@
+<p>Preencha os dados abaixo e veja quanto você deve receber ao sair do emprego: saldo de salário, aviso, 13º, férias com 1/3, descontos de INSS e Imposto de Renda e o FGTS. A conta aparece aberta, linha por linha. Nada do que você digita é enviado ou guardado.</p>
+
+<div id="lr-calc">
+<style>
+#lr-calc{background:#F7F4EC;border:1px solid #E4DED0;border-radius:14px;padding:18px;margin:0 0 28px;font-size:16px;line-height:1.5}
+#lr-calc label{display:block;font-weight:600;margin:0 0 14px;color:#1E2422}
+#lr-calc label small{display:block;font-weight:400;color:#5B6B67;font-size:13.5px}
+#lr-calc input,#lr-calc select{width:100%;margin-top:5px;padding:11px 12px;border:1px solid #9BAAA6;border-radius:9px;font:400 16px Inter,sans-serif;background:#fff;color:#1E2422;min-height:46px}
+#lr-calc .lr-ck{display:flex;gap:10px;align-items:flex-start}
+#lr-calc .lr-ck input{width:22px;min-height:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
+#lr-calc .lr-g{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#lr-calc button{width:100%;background:#0F3D3E;color:#fff;border:0;border-radius:10px;padding:14px;font:600 17px Inter,sans-serif;cursor:pointer;min-height:50px}
+#lr-calc button:hover{background:#1B5556}
+#lr-calc :focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
+#lr-err{color:#A32015;font-weight:600;margin:12px 0 0}
+#lr-out{margin-top:20px;scroll-margin-top:84px}
+#lr-out .lr-top{background:#0F3D3E;color:#F7F4EC;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+#lr-out .lr-top b{display:block;color:#E3A72F;font:700 30px/1.2 Poppins,sans-serif}
+#lr-out .lr-l{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid #E4DED0}
+#lr-out .lr-l span small{display:block;color:#5B6B67;font-size:13.5px}
+#lr-out .lr-l b{white-space:nowrap;font-weight:600}
+#lr-out .lr-t{border-bottom:2px solid #0F3D3E;font-weight:700}
+#lr-out .lr-h{font:600 18px Poppins,sans-serif;color:#0F3D3E;margin:20px 0 4px}
+#lr-out .lr-n{font-size:14.5px;color:#5B6B67;margin:12px 0 0}
+#lr-calc [hidden]{display:none!important}
+@media(max-width:560px){#lr-calc .lr-g{grid-template-columns:1fr}#lr-calc{padding:15px}}
+</style>
+<form id="lr-f" novalidate="novalidate">
+<label>Como foi a saída?
+<select id="lr-tipo">
+<option value="sjc">Demitido sem justa causa</option>
+<option value="ped">Pedi demissão</option>
+<option value="aco">Acordo com a empresa (art. 484-A)</option>
+<option value="jc">Demitido por justa causa</option>
+<option value="exp">Fim do contrato de experiência no prazo</option>
+</select></label>
+<label id="lr-av-l">Aviso prévio
+<select id="lr-av"></select></label>
+<label>Último salário bruto (R$)<small>Com médias de horas extras e comissões, se houver</small>
+<input id="lr-sal" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.500,00"/></label>
+<div class="lr-g">
+<label>Data de admissão<input id="lr-adm" type="date"/></label>
+<label>Último dia trabalhado<input id="lr-fim" type="date"/></label>
+</div>
+<div class="lr-g">
+<label>Férias vencidas e não tiradas<small>Períodos completos de 12 meses</small>
+<select id="lr-fv"><option value="0">Nenhuma</option><option value="1">1 período</option><option value="2">2 períodos</option></select></label>
+<label>Dependentes no Imposto de Renda<small>Filhos e outros declarados</small>
+<select id="lr-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="lr-g">
+<label>13º deste ano já recebido (R$)<small>Deixe vazio se não recebeu</small>
+<input id="lr-ad" inputmode="decimal" autocomplete="off" placeholder="0,00"/></label>
+<label id="lr-fg-l">Saldo do FGTS deste emprego (R$)<small>Veja no app FGTS. Opcional</small>
+<input id="lr-fg" inputmode="decimal" autocomplete="off" placeholder="0,00"/></label>
+</div>
+<label class="lr-ck" id="lr-sa-l"><input id="lr-sa" type="checkbox"/><span>Aderi ao saque-aniversário do FGTS</span></label>
+<button type="submit">Calcular rescisão</button>
+<p id="lr-err" role="alert" hidden="hidden"></p>
+</form>
+<div id="lr-out" aria-live="polite"></div>
+</div>
+<script>
+//<![CDATA[
+(function(){
+var $=function(i){return document.getElementById(i);};
+function r2(v){return Math.round((v+Number.EPSILON)*100)/100;}
+function D(s){var p=s.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]));}
+function add(d,n){return new Date(d.getTime()+n*864e5);}
+function addM(d,m){var y=d.getUTCFullYear(),k=d.getUTCMonth()+m,x=new Date(Date.UTC(y,k+1,0)).getUTCDate();return new Date(Date.UTC(y,k,Math.min(d.getUTCDate(),x)));}
+function dias(a,b){return Math.round((b-a)/864e5)+1;}
+function inss(v){var f=[[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]],a=0,t=0;for(var i=0;i<4;i++){if(v>a){t+=(Math.min(v,f[i][0])-a)*f[i][1];}a=f[i][0];}return r2(t);}
+function tab(b){if(b<=2428.8)return 0;if(b<=2826.65)return b*.075-182.16;if(b<=3751.05)return b*.15-394.16;if(b<=4664.68)return b*.225-675.49;return b*.275-908.73;}
+function ir(v,i,dep){var b=Math.max(0,v-Math.max(i+dep*189.59,607.2)),t=Math.max(0,tab(b)),r=v<=5000?312.89:v<=7350?978.62-.133145*v:0;return r2(Math.max(0,t-r));}
+function avosFerias(ini,fim){var n=0;if(fim<ini)return 0;for(;;){var a=addM(ini,n),b=add(addM(ini,n+1),-1);if(fim>=b){n++;continue;}if(fim>=a&&dias(a,fim)>=15)n++;return n;}}
+function avos13(ini,fim){var n=0,c=new Date(Date.UTC(ini.getUTCFullYear(),ini.getUTCMonth(),1));while(c<=fim){var u=new Date(Date.UTC(c.getUTCFullYear(),c.getUTCMonth()+1,0)),a=ini>c?ini:c,b=fim<u?fim:u;if(dias(a,b)>=15)n++;c=add(u,1);}return n;}
+function calc(o){
+ var adm=D(o.adm),fim=D(o.fim),s=o.sal,L=[],X=[],t=o.tipo,anos=0;
+ while(addM(adm,12*(anos+1))<=add(fim,1))anos++;
+ var av=0;
+ if(o.av==='ind'){av=Math.min(90,30+3*anos);if(t==='aco')av=av/2;}
+ var pj=add(fim,Math.floor(av));
+ var m1=new Date(Date.UTC(fim.getUTCFullYear(),fim.getUTCMonth(),1)),a=adm>m1?adm:m1,ult=new Date(Date.UTC(fim.getUTCFullYear(),fim.getUTCMonth()+1,0));
+ var ds=(a.getTime()===m1.getTime()&&fim.getTime()===ult.getTime())?30:Math.min(30,dias(a,fim));
+ var saldo=r2(s/30*ds);L.push(['Saldo de salário',ds+' dias de 30',saldo]);
+ if(av)L.push(['Aviso prévio indenizado',(''+av).replace('.',',')+' dias',r2(s/30*av)]);
+ var d13=0;
+ if(t!=='jc'){var j=new Date(Date.UTC(fim.getUTCFullYear(),0,1)),n=avos13(adm>j?adm:j,pj);d13=r2(s/12*n);if(n)L.push(['13º proporcional',n+'/12 avos',d13]);}
+ if(o.fv)L.push(['Férias vencidas + 1/3',o.fv+(o.fv>1?' períodos':' período'),r2(s*o.fv*4/3)]);
+ if(t!=='jc'){var k=0;while(addM(adm,12*(k+1))<=fim)k++;var f=avosFerias(addM(adm,12*k),pj);if(f)L.push(['Férias proporcionais + 1/3',f+'/12 avos',r2(s/12*f*4/3)]);}
+ var br=0;L.forEach(function(x){br+=x[2];});br=r2(br);
+ var i1=inss(saldo),i2=inss(d13),q1=ir(saldo,i1,o.dep),q2=ir(d13,i2,o.dep);
+ if(i1)X.push(['INSS sobre o saldo de salário','',i1]);
+ if(i2)X.push(['INSS sobre o 13º','calculado em separado',i2]);
+ if(q1)X.push(['Imposto de Renda sobre o saldo','',q1]);
+ if(q2)X.push(['Imposto de Renda sobre o 13º','calculado em separado',q2]);
+ if(o.av==='nao')X.push(['Aviso prévio não cumprido','até 30 dias de salário',r2(s)]);
+ if(o.ad)X.push(['13º já recebido no ano','',o.ad]);
+ var de=0;X.forEach(function(x){de+=x[2];});
+ var liq=r2(br-de),mp=t==='sjc'?.4:t==='aco'?.2:0;
+ return {L:L,X:X,bruto:br,liq:liq,multa:r2(o.fg*mp),mp:mp,pj:pj,av:av,anos:anos};
+}
+window.lrCalc=calc;
+function num(v){v=(v||'').replace(/[^\d.,]/g,'');if(!v)return 0;if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)||0;}
+function R(v){return (v<0?'− ':'')+'R$ '+Math.abs(v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function dt(d){return ('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+'/'+d.getUTCFullYear();}
+var AV={sjc:[['ind','Indenizado (não trabalhado)'],['trab','Trabalhado']],ped:[['trab','Cumpri ou a empresa dispensou'],['nao','Não cumpri']],aco:[['ind','Indenizado (não trabalhado)'],['trab','Trabalhado']]};
+function tipo(){var t=$('lr-tipo').value,a=AV[t];$('lr-av-l').hidden=!a;$('lr-av').innerHTML=(a||[['','']]).map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');var g=t==='sjc'||t==='aco'||t==='exp';$('lr-fg-l').hidden=!g;$('lr-sa-l').hidden=!g;}
+function lin(n,c,v,k){return '<div class="lr-l'+(k||'')+'"><span>'+n+(c?'<small>'+c+'</small>':'')+'</span><b>'+R(v)+'</b></div>';}
+$('lr-tipo').addEventListener('change',tipo);tipo();
+$('lr-f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var o={tipo:$('lr-tipo').value,av:$('lr-av').value,sal:num($('lr-sal').value),adm:$('lr-adm').value,fim:$('lr-fim').value,fv:+$('lr-fv').value,dep:+$('lr-dep').value,ad:num($('lr-ad').value),fg:$('lr-fg-l').hidden?0:num($('lr-fg').value)},m='';
+ if(!o.sal)m='Informe o salário bruto.';
+ else if(!o.adm||!o.fim)m='Informe as duas datas.';
+ else if(D(o.fim)<D(o.adm))m='O último dia trabalhado não pode ser antes da admissão.';
+ else if(D(o.adm).getUTCFullYear()<1950||D(o.fim).getUTCFullYear()>2100)m='Confira o ano das datas.';
+ else if(o.fv&&addM(D(o.adm),12*o.fv)>D(o.fim))m='Pelas datas, você ainda não completou esse número de períodos de férias.';
+ $('lr-err').hidden=!m;$('lr-err').textContent=m;if(m){$('lr-out').innerHTML='';return;}
+ var r=calc(o),h='<div class="lr-top">'+(r.liq<0?'Os descontos passam das verbas':'Você deve receber cerca de')+'<b>'+R(Math.max(0,r.liq))+'</b>líquidos na rescisão'+(r.multa?', fora o FGTS':'')+'</div>';
+ h+='<div class="lr-h">O que entra</div>';r.L.forEach(function(x){h+=lin(x[0],x[1],x[2]);});h+=lin('Total bruto','',r.bruto,' lr-t');
+ if(r.X.length){h+='<div class="lr-h">O que é descontado</div>';r.X.forEach(function(x){h+=lin(x[0],x[1],-x[2]);});}
+ h+=lin('Líquido estimado','',r.liq,' lr-t');
+ if(o.fg){var sa=$('lr-sa').checked,p=o.tipo==='aco';h+='<div class="lr-h">FGTS</div>';if(r.mp)h+=lin('Multa de '+(r.mp*100)+'%','sobre o saldo informado; a lei usa todos os depósitos do contrato',r.multa);
+  if(sa)h+='<p class="lr-n">Com o saque-aniversário, o saldo continua preso às regras da modalidade.'+(r.mp?' Na demissão sem justa causa, a multa é liberada.':'')+'</p>';
+  else h+=lin(p?'Saque de até 80% do saldo':'Saldo para sacar','',r2(o.fg*(p?.8:1)));}
+ if(r.av)h+='<p class="lr-n">O aviso indenizado conta como tempo de serviço. Aqui ele leva o contrato até '+dt(r.pj)+', e essa data entra nos avos de 13º e férias.</p>';
+ h+='<p class="lr-n">Estimativa com as tabelas de INSS e Imposto de Renda de 2026. Não inclui outros descontos, como consignado, adiantamentos, faltas e plano de saúde.</p>';
+ $('lr-out').innerHTML=h;$('lr-out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
+//]]>
+</script>
+
+<h2>Como a conta é feita</h2>
+<ul>
+<li><strong>Saldo de salário:</strong> salário dividido por 30, vezes os dias trabalhados no mês da saída.</li>
+<li><strong>Aviso prévio:</strong> 30 dias mais 3 por ano completo de empresa, até 90. No acordo, o aviso indenizado cai pela metade.</li>
+<li><strong>13º e férias:</strong> 1/12 do salário por mês. Mês com 15 dias ou mais conta inteiro. As férias levam mais 1/3.</li>
+<li><strong>INSS:</strong> só sobre o saldo e o 13º, cada um em separado. Aviso e férias indenizados ficam livres.</li>
+<li><strong>Imposto de Renda:</strong> também em separado, já com a redução que zera o imposto para rendimentos de até R$ 5.000.</li>
+<li><strong>Multa do FGTS:</strong> 40% sem justa causa e 20% no acordo.</li>
+</ul>
+
+<h2>Quando o valor real pode ser diferente</h2>
+<p>A calculadora usa o salário que você informou. Horas extras e comissões entram pela média, então some essa média ao salário. A convenção coletiva da categoria pode garantir mais direitos. A multa do FGTS é calculada sobre todos os depósitos do contrato, inclusive os que você já sacou, e não só sobre o saldo de hoje.</p>
+<p>Duas empresas também podem chegar a valores um pouco diferentes por causa do INSS sobre a parte do 13º que vem do aviso indenizado. Aqui usamos a conta mais conservadora, com desconto.</p>
+<p>As tabelas são as de 2026. As de 2027 saem em janeiro, e a calculadora será atualizada quando forem publicadas.</p>
+
+<h2>Leia também</h2>
+<p><a href="https://lupadoreal.blogspot.com/2026/12/calcular-rescisao-clt.html">Rescisão sem justa causa explicada passo a passo</a>, <a href="https://lupadoreal.blogspot.com/2026/12/pedir-demissao-direitos-fgts.html">o que você recebe ao pedir demissão</a> e <a href="https://lupadoreal.blogspot.com/2026/12/seguro-desemprego-valor-parcelas.html">valor do seguro-desemprego</a>.</p>
+
+<p><em>Estimativa para conferência. Não substitui o termo de rescisão nem a orientação do sindicato ou de um advogado trabalhista. Atualizada em 24/12/2026.</em></p>
+
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm">CLT: arts. 146, 477, 484-A e 487</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm">Lei 12.506/2011 (aviso prévio proporcional)</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm">Lei 4.090/1962 (13º salário)</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm">Lei 8.036/1990 (FGTS)</a></li>
+<li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">INSS: tabela de contribuição de 2026</a></li>
+<li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">Receita Federal: tabelas do Imposto de Renda de 2026</a></li>
+</ul>
