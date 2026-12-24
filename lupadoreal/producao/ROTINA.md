@@ -8,7 +8,7 @@ Blog: lupadoreal.blogspot.com (Blogger, id 859424218758288328). Script: `python3
 
 ## AdSense (recusa de 23/12/2026)
 
-Status "Requer atenção": conteúdo de baixo valor e anúncios em telas sem conteúdo do editor. Não pedir revisão sem o OK do usuário. Plano aprovado em 24/12: menor ritmo, menu completo, calculadoras próprias (pasta `calculadoras/`, 1ª = rescisão), corrigir o link do Desenrola (no ar em `/2026/12/blog-post.html`), página Sobre com dados reais do usuário, buscar leitores. Tudo é mostrado antes de publicar. Junção de artigos: medida em 24/12, sem par realmente repetido (o maior foi rescisão x pedir demissão, 0,44); não juntar.
+Status "Requer atenção": conteúdo de baixo valor e anúncios em telas sem conteúdo do editor. Não pedir revisão sem o OK do usuário. Plano aprovado em 24/12: menor ritmo, menu completo, calculadoras próprias (pasta `calculadoras/`; rescisão no ar desde 24/12 em `/p/calculadora-rescisao.html`, id 4084153136203657944, atualizar com as tabelas de 2027 em janeiro), corrigir o link do Desenrola (no ar em `/2026/12/blog-post.html`), página Sobre com dados reais do usuário, buscar leitores. Tudo é mostrado antes de publicar. Junção de artigos: medida em 24/12, sem par realmente repetido (o maior foi rescisão x pedir demissão, 0,44); não juntar.
 Conferir o status em https://www.google.com/adsense/ e Sites. Ao publicar post, conferir sempre o endereço no ar.
 
 ## Modelos
