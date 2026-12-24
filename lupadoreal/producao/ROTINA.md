@@ -54,3 +54,13 @@ Agente cortado por limite de uso: retomar com SendMessage, sem recomeçar.
 - "Solicitar indexação" deu erro 3 vezes pelo navegador na nuvem (página inicial e calendario-inss-2027); a página usa reCAPTCHA. Não insistir nem contornar: se o usuário quiser, ele pede pelo celular.
 - Em 23/12 o Google já tinha detectado a página inicial e calendario-inss-2027, sem indexar. O USUÁRIO acompanha a indexação pessoalmente (decisão de 23/12, 08:40): não conferir nem reportar, só se ele pedir.
 - Cartões de permissão: só o usuário muda o modo, no seletor da caixa de texto (Automático). Bloqueios repetidos fazem o app voltar a perguntar a cada passo: não repetir ação bloqueada e juntar passos em menos chamadas.
+
+## Corrigir artigo já publicado (só com OK do usuário)
+
+1. Abrir `https://www.blogger.com/blog/post/edit/859424218758288328/POSTID` (achar o id em `/blog/posts/859424218758288328?q=palavra`).
+2. Clicar em Localizar e buscar com uma regex que junte todos os trechos: `/trecho 1|trecho 2|trecho 3/`.
+3. Digitar o texto novo no editor (troca a seleção), apertar Ctrl+G (vai ao próximo), digitar, e assim por diante, num único browser_batch. Um trecho por linha: com dois na mesma linha, o segundo pode ser pulado.
+4. Conferir na tela, clicar em Atualizar, esperar "Alterações salvas" e abrir o artigo no ar. Não mexer em link nem data de publicação.
+5. Copiar a versão corrigida para `artigos/`.
+
+Aplicado em 24/12/2026: salário mínimo oficial de R$ 1.743 nos artigos 02, 06, 08, 11, 19 e 57.
