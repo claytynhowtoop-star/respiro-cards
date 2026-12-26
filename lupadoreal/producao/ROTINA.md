@@ -64,8 +64,10 @@ Agente cortado por limite de uso: retomar com SendMessage, sem recomeçar.
 
 1. Abrir `https://www.blogger.com/blog/post/edit/859424218758288328/POSTID` (achar o id em `/blog/posts/859424218758288328?q=palavra`).
 2. Clicar em Localizar e buscar com uma regex que junte todos os trechos: `/trecho 1|trecho 2|trecho 3/`.
-3. Digitar o texto novo no editor (troca a seleção), apertar Ctrl+G (vai ao próximo), digitar, e assim por diante, num único browser_batch. Um trecho por linha: com dois na mesma linha, o segundo pode ser pulado.
+3. Digitar o texto novo no editor (troca a seleção), apertar Ctrl+G (vai ao próximo), digitar, e assim por diante, num único browser_batch. Com dois trechos na mesma linha, conferir na tela cada seleção (funcionou em 26/12 no artigo 01, que é uma linha só).
 4. Conferir na tela, clicar em Atualizar, esperar "Alterações salvas" e abrir o artigo no ar. Não mexer em link nem data de publicação.
 5. Copiar a versão corrigida para `artigos/`.
 
 Aplicado em 24/12/2026: salário mínimo oficial de R$ 1.743 nos artigos 02, 06, 08, 11, 19 e 57.
+
+Aplicado em 26/12/2026 (OK do usuário): artigos 28 (limites de 2027), 13 e 43 (Desenrola 3.0 aprovado pelo Congresso, sanção até 11/01/2027) e 01 (prazo do 13º já passou).
